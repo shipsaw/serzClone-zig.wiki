@@ -21,8 +21,8 @@ Lets look at the first few bytes to begin to understand it's encoding<br/><br/>
 ![image](https://user-images.githubusercontent.com/20023570/197927842-c344a214-7c74-402b-a3a5-ac69d6cc2b37.png)
 <br/>
 `FF` In bin files is an important value; it signifies certain metadata about the file based on where it is found, and is generally omitted from representing data itself.  In this context, `FF 50` indicates that we are about to reach a node of type 50, so we should expect a certain byte pattern to follow.<br/><br/>
-The next piece of information is the node name.  In our case we see the characters `FF FF`.  These two hex values _always_ indicate that we are about to see a new string (one that has not yet been cached by serz). Following this information `0a 0 0 0` is the name _length_, in this case it's a little-endian encoding of the decimal number '10'.  Following this is the ascii encoding of the name<br/>
-![image](https://user-images.githubusercontent.com/20023570/197928742-1412f92b-148f-49a0-8eb0-ed3992222e55.png)
+The next piece of information is the node name.  In our case we see the characters `FF FF`.  These two hex values _always_ indicate that we are about to see a new string (one that has not yet been cached by serz). Following this information `0a 0 0 0` is the name _length_, in this case it's a little-endian encoding of the decimal number '10'.  Following this is the ascii encoding of the name
 <br/>
+![image](https://user-images.githubusercontent.com/20023570/197929112-e593dda2-945c-4034-a924-bfeb3c721ce4.png)<br/>
 
 
